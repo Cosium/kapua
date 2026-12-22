@@ -50,7 +50,7 @@
             id="message-broker-id"
             persistent="true"
             dataDirectory="${activemq.data}"
-            schedulePeriodForDestinationPurge="-1"
+            schedulePeriodForDestinationPurge="60000"
             networkConnectorStartAsync="true"
             restartAllowed="false"
             useJmx="true"
@@ -70,7 +70,7 @@
                                  advisoryForFastProducers="true"
                                  advisoryWhenFull="true"
                                  advisoryForDiscardingMessages="true"
-                                 gcInactiveDestinations="true"
+                                 gcInactiveDestinations="false"
                                  inactiveTimeoutBeforeGC="300000">
                         <pendingSubscriberPolicy>
                             <vmCursor/>
@@ -80,6 +80,63 @@
                             The settings is per consumer so setting it to 1000.
                             http://activemq.apache.org/slow-consumer-handling.html
                         -->
+                        <pendingMessageLimitStrategy>
+                            <constantPendingMessageLimitStrategy limit="1000"/>
+                        </pendingMessageLimitStrategy>
+                        <subscriptionRecoveryPolicy>
+                            <noSubscriptionRecoveryPolicy/>
+                        </subscriptionRecoveryPolicy>
+                        <deadLetterStrategy>
+                            <sharedDeadLetterStrategy processExpired="false"/>
+                        </deadLetterStrategy>
+                    </policyEntry>
+
+                    <!--
+                        Topics named after a single request or a single client connection: nothing uses them again.
+                        Only one policy entry applies to a destination and entries are not merged, so these repeat the settings of topic=">".
+                    -->
+                    <policyEntry topic="VirtualTopic.*.*.*.*.REPLY.>"
+                                 producerFlowControl="true"
+                                 durableTopicPrefetch="32766"
+                                 topicPrefetch="32766"
+                                 expireMessagesPeriod="300000"
+                                 enableAudit="false"
+                                 minimumMessageSize="256"
+                                 advisoryForSlowConsumers="true"
+                                 advisoryForFastProducers="true"
+                                 advisoryWhenFull="true"
+                                 advisoryForDiscardingMessages="true"
+                                 gcInactiveDestinations="true"
+                                 inactiveTimeoutBeforeGC="300000">
+                        <pendingSubscriberPolicy>
+                            <vmCursor/>
+                        </pendingSubscriberPolicy>
+                        <pendingMessageLimitStrategy>
+                            <constantPendingMessageLimitStrategy limit="1000"/>
+                        </pendingMessageLimitStrategy>
+                        <subscriptionRecoveryPolicy>
+                            <noSubscriptionRecoveryPolicy/>
+                        </subscriptionRecoveryPolicy>
+                        <deadLetterStrategy>
+                            <sharedDeadLetterStrategy processExpired="false"/>
+                        </deadLetterStrategy>
+                    </policyEntry>
+                    <policyEntry topic="VirtualTopic.*.*.*.DEPLOY-V2.NOTIFY.>"
+                                 producerFlowControl="true"
+                                 durableTopicPrefetch="32766"
+                                 topicPrefetch="32766"
+                                 expireMessagesPeriod="300000"
+                                 enableAudit="false"
+                                 minimumMessageSize="256"
+                                 advisoryForSlowConsumers="true"
+                                 advisoryForFastProducers="true"
+                                 advisoryWhenFull="true"
+                                 advisoryForDiscardingMessages="true"
+                                 gcInactiveDestinations="true"
+                                 inactiveTimeoutBeforeGC="300000">
+                        <pendingSubscriberPolicy>
+                            <vmCursor/>
+                        </pendingSubscriberPolicy>
                         <pendingMessageLimitStrategy>
                             <constantPendingMessageLimitStrategy limit="1000"/>
                         </pendingMessageLimitStrategy>
@@ -109,7 +166,7 @@
                                  advisoryForSlowConsumers="true"
                                  advisoryForFastProducers="true"
                                  advisoryWhenFull="true"
-                                 gcInactiveDestinations="true"
+                                 gcInactiveDestinations="false"
                                  inactiveTimeoutBeforeGC="300000">
                         <pendingSubscriberPolicy>
                             <vmCursor/>
